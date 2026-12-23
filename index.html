@@ -35,7 +35,7 @@ nav a{text-decoration:none;color:var(--mute);min-height:44px;display:inline-flex
 nav a:first-child{color:var(--ink)}
 </style>
 <nav aria-label="Main"><div class="wrap">
-  <a href="#home">Home</a><a href="#content">Content Creation</a><a href="#ugc">Creator Content</a><a href="#campaigns">Digital Campaigns</a><a href="#ux">UX &amp; Design</a>
+  <a href="#home">Home</a><a href="#content">Content Creation</a><a href="#ugc">Visual Content</a><a href="#campaigns">Digital Campaigns</a><a href="#ux">UX &amp; Design</a>
 </div></nav>
 
 <style>
@@ -199,36 +199,33 @@ nav a:first-child{color:var(--ink)}
 </section>
 
 <style>
-.ugc{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center}
-.ugc .tx{flex:1 1 320px;display:flex;flex-direction:column;gap:16px}
-.ugc .ph2{flex:2 1 460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.ugc .ph2 figure{margin:0;display:flex;flex-direction:column;gap:10px}
-.ugc .ph2 .fr{background:#fff;padding:10px 10px 34px;box-shadow:0 10px 26px rgba(21,23,43,.16)}
-.ugc .ph2 img{width:100%;aspect-ratio:3/4;object-fit:cover}
-.ugc .ph2 figure:nth-child(1){transform:rotate(-2deg)}.ugc .ph2 figure:nth-child(2){transform:rotate(2deg);margin-top:30px}
-.ugc .ph2 figcaption{font-size:14px;text-align:center;color:var(--mute)}
-.tags{display:flex;flex-wrap:wrap;gap:8px}
-.tags span{padding:6px 14px;border-radius:999px;background:var(--note);color:#15172B;font-size:14px;font-weight:700}
+.vis{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center}
+.vis .grid{flex:3 1 520px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vis .grid img{width:100%;aspect-ratio:3/4;object-fit:cover}
+.vis .tx{flex:2 1 320px;display:flex;flex-direction:column;gap:22px}
+.vis ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:16px;font-size:16px}
+.vis li b{font-weight:700}
+.vis h2{font-size:clamp(28px,3.2vw,40px)}
 </style>
 <section id="ugc" class="wrap sec" aria-labelledby="ugc-h">
-  <div class="hd"><div class="script">Real people, real style</div><h2 id="ugc-h">Creator &amp; user content</h2></div>
-  <div class="ugc">
-    <div class="tx">
-      <p>For a tote bag brand, I ran a small creator seeding campaign on Xiaohongshu (RED). I found and invited lifestyle creators, planned the poses and story angles, and directed and shot the photos and video myself.</p>
-      <p>The posts turned the bags into everyday outfit moments, a Shanghai city walk and a travel look by a lake, so followers could picture the bag in their own lives.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px 36px;margin:6px 0 4px">
-        <div><b style="display:block;font:800 30px/1 Unbounded,sans-serif;color:var(--red)">~3K</b><span style="font-size:14px;color:var(--mute)">impressions</span></div>
-        <div><b style="display:block;font:800 30px/1 Unbounded,sans-serif;color:var(--red)">2</b><span style="font-size:14px;color:var(--mute)">creators</span></div>
-        <div><b style="display:block;font:800 30px/1 Unbounded,sans-serif;color:var(--red)">83</b><span style="font-size:14px;color:var(--mute)">likes</span></div>
-      </div>
-      <div class="tags"><span>Creator seeding</span><span>Content direction</span><span>Photo &amp; video shoots</span><span>Xiaohongshu</span></div>
+  <div class="vis">
+    <div class="grid">
+      <img src="img/ugc1.jpg" alt="Creator shoot: woman with a pink and orange tote bag on a Shanghai street">
+      <img src="img/ugc2.jpg" alt="Creator shoot: woman with a letter-print tote bag by a forest lake">
+      <img src="img/dub2.jpg" alt="Looking over the River Liffey in Dublin">
+      <img src="img/autumn.jpg" alt="Autumn lane with goats in Xinjiang">
+      <img src="img/sunset.jpg" alt="Silhouette with arms outstretched before a glass wall at sunset">
+      <img src="img/dub3.jpg" alt="Sunset through an aeroplane window">
     </div>
-    <div class="ph2">
-      <figure><div class="fr"><img src="img/ugc1.jpg" alt="A woman with long curly hair carrying a pink and orange tote bag on a Shanghai street"></div><figcaption>City-walk shoot · Shanghai</figcaption></figure>
-      <figure><div class="fr"><img src="img/ugc2.jpg" alt="A woman walking by a forest lake with a cream letter-print tote bag"></div><figcaption>Travel outfit video · 77 likes</figcaption></figure>
+    <div class="tx">
+      <div class="hd"><div class="script">Visual Stories</div><h2 id="ugc-h">Creator &amp; visual content</h2></div>
+      <ul>
+        <li><b>Creator shoots:</b> found lifestyle creators for a tote bag brand on Xiaohongshu, then directed and shot the photos and video (~3K impressions).</li>
+        <li><b>Photography &amp; short video:</b> shoot and edit my own photos and videos for social media.</li>
+      </ul>
+      <a class="pill" href="#home" style="align-self:flex-end">Back</a>
     </div>
   </div>
-  <a class="pill back" href="#home">Back</a>
 </section>
 
 <style>
