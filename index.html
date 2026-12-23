@@ -35,7 +35,7 @@ nav a{text-decoration:none;color:var(--mute);min-height:44px;display:inline-flex
 nav a:first-child{color:var(--ink)}
 </style>
 <nav aria-label="Main"><div class="wrap">
-  <a href="#home">Home</a><a href="#content">Content Creation</a><a href="#campaigns">Digital Campaigns</a><a href="#ux">UX &amp; Design</a>
+  <a href="#home">Home</a><a href="#content">Content Creation</a><a href="#ugc">Creator Content</a><a href="#campaigns">Digital Campaigns</a><a href="#ux">UX &amp; Design</a>
 </div></nav>
 
 <style>
@@ -80,7 +80,7 @@ nav a:first-child{color:var(--ink)}
       <h2 id="about-h">About me</h2>
     </div>
     <div class="cam">
-      <img src="img/sunset.jpg" alt="Yiliminuer with arms outstretched before a tall glass wall at sunset">
+      <img src="img/me.jpg" alt="Yiliminuer smiling in front of a window with a Christmas tree outside" style="object-position:center 40%">
       <div class="k" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="like" aria-hidden="true">♥ 100k+</div>
     </div>
@@ -193,6 +193,34 @@ nav a:first-child{color:var(--ink)}
       <img src="img/dub1.jpg" alt="Two friends walking by the sea with the caption Okay oh yea; 1,073 views">
       <img src="img/dub2.jpg" alt="Looking over the River Liffey with a gull overhead; 2,215 views">
       <img src="img/dub3.jpg" alt="Sunset through an aeroplane window; 2,785 views">
+    </div>
+  </div>
+  <a class="pill back" href="#home">Back</a>
+</section>
+
+<style>
+.ugc{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:center}
+.ugc .tx{flex:1 1 320px;display:flex;flex-direction:column;gap:16px}
+.ugc .ph2{flex:2 1 460px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ugc .ph2 figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.ugc .ph2 .fr{background:#15172B;border-radius:30px;padding:10px}
+.ugc .ph2 img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:22px}
+.ugc .ph2 figure:nth-child(1){transform:rotate(-2deg)}.ugc .ph2 figure:nth-child(2){transform:rotate(2deg);margin-top:30px}
+.ugc .ph2 figcaption{font-size:14px;text-align:center;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:6px 14px;border-radius:999px;background:var(--note);color:#15172B;font-size:14px;font-weight:700}
+</style>
+<section id="ugc" class="wrap sec" aria-labelledby="ugc-h">
+  <div class="hd"><div class="script">Real people, real style</div><h2 id="ugc-h">Creator &amp; user content</h2></div>
+  <div class="ugc">
+    <div class="tx">
+      <p>Products feel more trustworthy when real people show them in their everyday lives. These Xiaohongshu (RED) posts show tote bags styled by creators: a city walk in Shanghai and a travel outfit video by a lake.</p>
+      <p>This is the kind of authentic, lifestyle-led content that drives discovery on social platforms, from choosing the right creators and story angles to the photo style that makes a product feel personal.</p>
+      <div class="tags"><span>UGC</span><span>Creator seeding</span><span>Xiaohongshu</span><span>Lifestyle content</span></div>
+    </div>
+    <div class="ph2">
+      <figure><div class="fr"><img src="img/ugc1.jpg" alt="Xiaohongshu post: a woman with long curly hair carrying a pink and orange tote bag on a Shanghai street"></div><figcaption>City-walk post · Shanghai</figcaption></figure>
+      <figure><div class="fr"><img src="img/ugc2.jpg" alt="Xiaohongshu video: a woman walking by a forest lake with a cream letter-print tote bag; 77 likes, 20 saves, 13 comments"></div><figcaption>Travel outfit video · 77 likes · 13 comments</figcaption></figure>
     </div>
   </div>
   <a class="pill back" href="#home">Back</a>
