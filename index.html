@@ -160,19 +160,11 @@ nav a:first-child{color:var(--ink)}
 </style>
 <section id="content" class="wrap sec" aria-labelledby="ct-h">
   <div class="hd"><div class="script">Storytelling</div><h2 id="ct-h">Content creation</h2></div>
-  <div class="row">
-    <div class="phone"><img src="img/account.jpg" alt="The I Come From Xinjiang WeChat official account profile"></div>
-    <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:20px">
-      <div class="meta">Content Marketing &amp; Copywriting Intern · Shanghai Jahangir Culture Investment · 2017–2019</div>
-      <h3 class="p">I Come From Xinjiang (我从新疆来)</h3>
-      <p>A WeChat tourism and culture brand behind the CCTV documentaries <i>I Come From Xinjiang</i>, <i>I Go to Xinjiang</i> and <i>Taste of Xinjiang</i>. I posted promotional videos, planned trending topics and influencer (KOL) interviews, wrote documentary copy and edited articles for one consistent brand voice.</p>
-      <div class="sticky">100k+ Followers<br>1M+ Video clicks<br>3,989 Original posts on the account</div>
-    </div>
-  </div>
   <style>
-  .dub{display:flex;flex-wrap:wrap;gap:36px 56px;align-items:center;margin:10px 0 50px}
+  .dub{display:flex;flex-wrap:wrap;gap:36px 56px;align-items:center;margin:10px 0 60px}
   .dub .tx{flex:1 1 300px;display:flex;flex-direction:column;gap:14px}
-  .vgrid{flex:2 1 520px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#1B1B1D;padding:10px 0 0;border-radius:6px;overflow:hidden}
+  .vgrid{flex:2 1 560px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-radius:6px;overflow:hidden}
+  @media(max-width:700px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .vt{position:relative;aspect-ratio:3/4;background:#000}
   .vt video{width:100%;height:100%;object-fit:cover;display:block}
   .vt button{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -198,6 +190,15 @@ nav a:first-child{color:var(--ink)}
     t.querySelector('button').addEventListener('click',()=>{document.querySelectorAll('.vt video').forEach(o=>{if(o!==v)o.pause()});t.classList.add('on');v.controls=true;v.muted=false;v.play()});
     v.addEventListener('play',()=>document.querySelectorAll('.vt video').forEach(o=>{if(o!==v)o.pause()}));});
   </script>
+  <div class="row">
+    <div class="phone"><img src="img/account.jpg" alt="The I Come From Xinjiang WeChat official account profile"></div>
+    <div style="flex:1 1 360px;display:flex;flex-direction:column;gap:20px">
+      <div class="meta">Content Marketing &amp; Copywriting Intern · Shanghai Jahangir Culture Investment · 2017–2019</div>
+      <h3 class="p">I Come From Xinjiang (我从新疆来)</h3>
+      <p>A WeChat tourism and culture brand behind the CCTV documentaries <i>I Come From Xinjiang</i>, <i>I Go to Xinjiang</i> and <i>Taste of Xinjiang</i>. I posted promotional videos, planned trending topics and influencer (KOL) interviews, wrote documentary copy and edited articles for one consistent brand voice.</p>
+      <div class="sticky">100k+ Followers<br>1M+ Video clicks<br>3,989 Original posts on the account</div>
+    </div>
+  </div>
   <h3 class="sy" style="font-size:clamp(28px,4vw,38px);text-align:center;text-transform:uppercase;margin-top:20px">Case and performance</h3>
   <div class="cols">
     <div class="col">
