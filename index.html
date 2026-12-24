@@ -38,6 +38,12 @@ svg.d{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round;stroke-l
 .ph-soon svg{width:56px;height:56px;fill:currentColor}
 .vcard .more{margin-top:auto;padding-top:8px;font-weight:700;color:var(--red)}
 </style>
+<style>
+@keyframes slideR{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.slide-in{animation:slideR .75s cubic-bezier(.2,.75,.25,1) both}
+@media (prefers-reduced-motion:reduce){.slide-in{animation:fadeIn .45s ease both!important}}
+</style>
 </head>
 <body>
 
@@ -486,5 +492,27 @@ footer{background:#1F5A3D;color:#F3EFE9;font-size:13px;padding:14px 20px;text-al
 </section>
 <footer>© 2026 Yiliminuer Yilihamu · Marketing portfolio</footer>
 
+<script>
+(function(){
+  var nav=document.querySelector('nav'),busy=0;
+  function navH(){return nav?nav.offsetHeight:0}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  function play(el){el.classList.remove('slide-in');void el.offsetWidth;el.classList.add('slide-in')}
+  function go(el,push){
+    var start=scrollY,end=Math.max(0,el.getBoundingClientRect().top+scrollY-navH()),d=end-start;
+    var dur=Math.min(1000,Math.max(450,Math.abs(d)*.35)),t0=null,fired=false,id=++busy;
+    function step(ts){if(id!==busy)return;if(t0===null)t0=ts;var p=Math.min(1,(ts-t0)/dur);
+      scrollTo({top:start+d*ease(p),behavior:'instant'});if(!fired&&p>.55){fired=true;play(el)}if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+    if(push)history.pushState(null,'','#'+el.id);
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var id=a.getAttribute('href').slice(1),el=id&&document.getElementById(id);if(!el)return;
+    e.preventDefault();go(el,true);
+  });
+  addEventListener('load',function(){var id=location.hash.slice(1),el=id&&document.getElementById(id);if(el)play(el)});
+})();
+</script>
 </body>
 </html>
