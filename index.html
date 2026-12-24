@@ -46,7 +46,7 @@ nav a{text-decoration:none;color:var(--mute);min-height:44px;display:inline-flex
 nav a:first-child{color:var(--ink)}
 </style>
 <nav aria-label="Main"><div class="wrap">
-  <a href="#home">Home</a><a href="#content">Content Creation</a><a href="#ugc">Visual Content</a><a href="#campaigns">Digital Campaigns</a><a href="#ux">UX &amp; Design</a><a href="#volunteer">Volunteer</a>
+  <a href="#home">Home</a><a href="#content">Content Creation</a><a href="#campaigns">Digital Campaigns</a><a href="#ux">UX &amp; Design</a><a href="#volunteer">Volunteer</a>
 </div></nav>
 
 <style>
@@ -220,14 +220,6 @@ nav a:first-child{color:var(--ink)}
   <a class="pill back" href="#home">Back</a>
 </section>
 
-<section id="ugc" class="wrap sec" aria-labelledby="ugc-h">
-  <div class="hd"><div class="script">Visual Stories</div><h2 id="ugc-h">Creator &amp; visual content</h2></div>
-  <div class="vcards">
-    <a class="vcard" href="creator-shoots.html"><img src="img/ugc1.jpg" alt="Creator shoot with a pink and orange tote bag"><div class="b"><div class="m">Xiaohongshu · tote bag brand · my own photos</div><h3>Creator shoots &amp; photography</h3><p>Found lifestyle creators, then directed and shot their photos and video (~3K impressions). I also shoot and edit my own photos.</p><span class="more">View details →</span></div></a>
-  </div>
-  <a class="pill back" href="#home">Back</a>
-</section>
-
 <style>
 .ad{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;font-family:Arial,sans-serif;box-shadow:5px 6px 0 var(--pink)}
 .ad .m{font-family:Caveat,cursive;font-size:20px!important;color:var(--red)!important;font-size:13px;color:var(--mute);margin-bottom:10px}
@@ -237,6 +229,7 @@ nav a:first-child{color:var(--ink)}
 .kp b{display:block;font:800 24px/1.1 Unbounded,sans-serif}.kp span{font-size:13px}
 .club{border:2.5px dashed var(--red);border-radius:14px;padding:24px 28px;display:flex;flex-wrap:wrap;gap:10px 32px;align-items:baseline}
 </style>
+
 <section id="campaigns" class="wrap sec" aria-labelledby="cp-h">
   <div class="hd"><div class="script">Google Ads</div><h2 id="cp-h">Digital campaigns</h2></div>
   <div class="row" style="align-items:flex-start">
@@ -264,6 +257,38 @@ nav a:first-child{color:var(--ink)}
   <div class="club">
     <h3 class="sy" style="font-size:24px">Éire Reads</h3>
     <p style="flex:1 1 380px;font-size:15px">Content &amp; community marketing: I run a book club's website and blog on Wix, send its email newsletters and organise member votes.</p>
+  </div>
+  <style>
+  .pm{margin-top:56px;display:flex;flex-direction:column;gap:18px}
+  .pm .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
+  .pm h3{font-size:clamp(22px,2.6vw,28px)}
+  .pm p{margin:0;max-width:52em}
+  .pm .ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .pm .ph.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pm .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+  .pm .stat{display:flex;flex-wrap:wrap;gap:10px}
+  .pm .stat span{background:var(--pink);border-radius:999px;padding:4px 16px;font-weight:700;font-size:15px}
+  @media(max-width:700px){.pm .ph,.pm .ph.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+  <div class="pm">
+    <div class="t"><h3>Product photography &amp; marketing · tote bag brand</h3><span class="meta">Xiaohongshu</span></div>
+    <p>I planned and shot product photos for a bag brand and worked with lifestyle creators on Xiaohongshu: finding the creators, directing the poses and shooting the photos and video they posted.</p>
+    <div class="stat"><span>Monthly revenue up nearly 2K</span><span>~3K impressions</span></div>
+    <div class="ph">
+      <img src="img/bag_dress.jpg" alt="Black chain-strap shoulder bag worn with a black ribbed dress">
+      <img src="img/bag_mirror.jpg" alt="Mirror photo in a clothing store with an orange leather bag and a plaid tote">
+      <img src="img/bag_pink.jpg" alt="Pink and orange tote bag on a city street">
+      <img src="img/bag_lake.jpg" alt="Letter-print canvas tote bag by a forest lake">
+    </div>
+  </div>
+  <div class="pm">
+    <div class="t"><h3>Xinjiang tourism · destination marketing visuals</h3><span class="meta">Xinjiang</span></div>
+    <p>Promotional photos for Xinjiang travel destinations, made to show the places through people, colour and atmosphere.</p>
+    <div class="ph three">
+      <img src="img/xj_door.jpg" alt="Woman in a fur jacket in front of a painted Uyghur doorway">
+      <img src="img/xj_night.jpg" alt="Night portrait in front of a lit-up festive tower and city lights">
+      <img src="img/xj_camera.jpg" alt="Camera screen showing a selfie in a hat and scarf under bare autumn trees">
+    </div>
   </div>
   <a class="pill back" href="#home">Back</a>
 </section>
