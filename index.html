@@ -186,9 +186,14 @@ nav a:first-child{color:var(--ink)}
     </div>
   </div>
   <script>
-  document.querySelectorAll('.vt').forEach(t=>{const v=t.querySelector('video');
-    t.querySelector('button').addEventListener('click',()=>{document.querySelectorAll('.vt video').forEach(o=>{if(o!==v)o.pause()});t.classList.add('on');v.controls=true;v.muted=false;v.play()});
-    v.addEventListener('play',()=>document.querySelectorAll('.vt video').forEach(o=>{if(o!==v)o.pause()}));});
+  addEventListener('DOMContentLoaded',function(){
+    var all=document.querySelectorAll('.vt video');
+    document.querySelectorAll('.vt').forEach(function(t){
+      var v=t.querySelector('video');
+      t.querySelector('button').addEventListener('click',function(){t.classList.add('on');v.controls=true;v.muted=false;v.play();});
+      v.addEventListener('play',function(){all.forEach(function(o){if(o!==v)o.pause();});});
+    });
+  });
   </script>
   <div class="row">
     <div class="phone"><img src="img/account.jpg" alt="The I Come From Xinjiang WeChat official account profile"></div>
@@ -240,6 +245,7 @@ nav a:first-child{color:var(--ink)}
   .pm .ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .pm .ph.three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .pm .ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+  .pm .ph .vt{border-radius:12px;overflow:hidden}
   .pm .stat{display:flex;flex-wrap:wrap;gap:10px}
   .pm .stat span{background:var(--pink);border-radius:999px;padding:4px 16px;font-weight:700;font-size:15px}
   @media(max-width:700px){.pm .ph,.pm .ph.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -259,6 +265,7 @@ nav a:first-child{color:var(--ink)}
     <div class="t"><h3>Xinjiang tourism · destination marketing visuals</h3><span class="meta">Xinjiang</span></div>
     <p>Promotional photos for Xinjiang travel destinations, made to show the places through people, colour and atmosphere.</p>
     <div class="ph">
+      <div class="vt"><video src="img/xj_video.mp4" poster="img/xj_video.jpg" preload="none" playsinline aria-label="Short video of green Xinjiang grasslands under a cloudy sky and a snowy night scene"></video><button type="button" aria-label="Play Xinjiang video with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
       <img src="img/xj1.jpg" alt="Woman in sunglasses beside an old wooden cart in a mud-brick courtyard">
       <img src="img/xj2.jpg" alt="Woman by a rustic wooden railing under a carved earthen arch">
       <img src="img/xj3.jpg" alt="Woman with a coffee in front of a road-trip coffee van covered in signatures">
