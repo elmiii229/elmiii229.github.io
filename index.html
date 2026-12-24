@@ -295,46 +295,24 @@ nav a:first-child{color:var(--ink)}
 </section>
 
 <style>
-.vsub{display:flex;flex-direction:column;gap:22px;padding-top:28px;border-top:1px solid var(--line)}
-.vsub .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
-.vsub h3{font-size:22px;text-transform:none}
-.vsub .m{font-size:14px;color:var(--mute)}
-.vsub p{margin:0;max-width:44em}
-.vrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.78fr) minmax(0,1fr);gap:28px;align-items:center}
-.vrow>img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
-.phonef{position:relative;background:#15172B;border-radius:44px;padding:12px;box-shadow:0 14px 34px rgba(21,23,43,.22)}
-.phonef::before{content:"";position:absolute;top:18px;left:50%;width:34%;height:22px;margin-left:-17%;background:#15172B;border-radius:0 0 14px 14px;z-index:2}
-.phonef video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:34px;background:#000}
-.vone{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center}
-.vone img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
-@media(max-width:700px){.vrow{grid-template-columns:repeat(2,minmax(0,1fr))}.vrow .phonef{grid-column:1/-1;grid-row:1;width:min(260px,70%);justify-self:center}.vone{grid-template-columns:1fr}}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px}
+.vcard{display:flex;flex-direction:column;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 8px 22px rgba(21,23,43,.08);text-decoration:none;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.vcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(21,23,43,.14);color:var(--ink)}
+.vcard img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.vcard .b{padding:18px 20px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.vcard h3{font-size:19px;text-transform:none}
+.vcard .m{font-size:13px;color:var(--mute)}
+.vcard p{margin:0;font-size:15px}
+.vcard .more{margin-top:auto;padding-top:8px;font-weight:700;color:var(--red)}
 </style>
 <section id="volunteer" class="wrap sec" aria-labelledby="vol-h">
   <div class="hd"><div class="script">Giving back</div><h2 id="vol-h">Volunteer</h2></div>
-
-  <div class="vsub">
-    <div class="t"><h3>Community Events Coordinator · Tolka Valley parkrun</h3><span class="m">Dublin · Oct 2026 – Present</span></div>
-    <p>I help run the free weekly 5K community event: setting up the course, guiding runners and supporting the volunteer team on Saturday mornings.</p>
-    <div class="vrow">
-      <img src="img/vol_parkrun.jpg" alt="Yiliminuer in a hi-vis vest with the run director and another volunteer behind the Tolka Valley parkrun sign">
-      <div class="phonef"><video id="pkv" src="img/parkrun_course.mp4" poster="img/parkrun_course.jpg" autoplay muted loop playsinline aria-label="Short video of the Tolka Valley parkrun course with marker cones and runners"></video></div>
-      <img src="img/vol_parkrun2.jpg" alt="Yiliminuer waving with the parkrun volunteer team and a dog by the Tolka Valley sign">
-    </div>
+  <div class="vcards">
+    <a class="vcard" href="parkrun.html"><img src="img/vol_parkrun.jpg" alt="Yiliminuer with the Tolka Valley parkrun volunteer team"><div class="b"><div class="m">Dublin · Oct 2026 – Present</div><h3>Tolka Valley parkrun</h3><p>Community Events Coordinator at the free weekly 5K community run.</p><span class="more">View details →</span></div></a>
+    <a class="vcard" href="canton-fair.html"><img src="img/vol_canton.jpg" alt="Canton Fair volunteer service guide"><div class="b"><div class="m">Guangzhou · Nov 2017</div><h3>Canton Fair</h3><p>Visitor Services Assistant &amp; Interpreter at one of the world's largest trade fairs.</p><span class="more">View details →</span></div></a>
   </div>
-
-  <div class="vsub">
-    <div class="t"><h3>Visitor Services Assistant &amp; Interpreter · Canton Fair</h3><span class="m">Guangzhou · Nov 2017</span></div>
-    <div class="vone">
-      <img src="img/vol_canton.jpg" alt="Holding the Canton Fair volunteer service guide while wearing a volunteer uniform">
-      <p>Helped international visitors at the China Import and Export Fair, one of the world's largest trade fairs, with directions, questions and interpreting.</p>
-    </div>
-  </div>
-
   <a class="pill back" href="#home">Back</a>
 </section>
-<script>
-{const v=document.getElementById('pkv'),mq=matchMedia('(prefers-reduced-motion: reduce)');const f=()=>{if(mq.matches){v.pause();v.removeAttribute('autoplay')}else{v.play().catch(()=>{})}};f();mq.addEventListener('change',f)}
-</script>
 <style>
 #contact{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-bottom:120px}
 #contact .hd .script{font-size:clamp(46px,7vw,68px)}
