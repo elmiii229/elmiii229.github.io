@@ -169,26 +169,8 @@ nav a:first-child{color:var(--ink)}
       <div class="sticky">100k+ Followers<br>1M+ Video clicks<br>3,989 Original posts on the account</div>
     </div>
   </div>
-  <h3 class="sy" style="font-size:clamp(28px,4vw,38px);text-align:center;text-transform:uppercase;margin-top:20px">Case and performance</h3>
-  <div class="cols">
-    <div class="col">
-      <h4>WRITING</h4>
-      <div class="th"><img src="img/alumni-1.jpg" alt="Alumni magazine profile, first page"><img src="img/naan.jpg" alt="Naan explainer article"><img src="img/cg.jpg" alt="3D artist interview article"></div>
-      <p>A two-page alumni magazine profile under my byline; a playful explainer on 15 kinds of Xinjiang naan; a first-person profile of a 3D character artist.</p>
-    </div>
-    <div class="col">
-      <h4>VIDEO</h4>
-      <div class="th"><img src="img/shoot.jpg" alt="Camcorder on location" style="object-position:center"><img src="img/camera.jpg" alt="Camera filming an interview" style="object-position:center"><img src="img/studio.jpg" alt="Studio interview set" style="object-position:center"></div>
-      <p>Behind the scenes on location with a children's travel programme crew and on studio interview shoots.</p>
-    </div>
-    <div class="col">
-      <h4>PHOTOGRAPHY</h4>
-      <img src="img/autumn.jpg" alt="Autumn lane with goats in Xinjiang" style="object-position:center">
-      <p>Photos from my own social channels, using light, leading lines and scale to pull people into a scene.</p>
-    </div>
-  </div>
   <style>
-  .dub{display:flex;flex-wrap:wrap;gap:36px 56px;align-items:center;margin-top:30px}
+  .dub{display:flex;flex-wrap:wrap;gap:36px 56px;align-items:center;margin:10px 0 50px}
   .dub .tx{flex:1 1 300px;display:flex;flex-direction:column;gap:14px}
   .vgrid{flex:2 1 520px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#1B1B1D;padding:10px 0 0;border-radius:6px;overflow:hidden}
   .vt{position:relative;aspect-ratio:3/4;background:#000}
@@ -216,6 +198,24 @@ nav a:first-child{color:var(--ink)}
     t.querySelector('button').addEventListener('click',()=>{document.querySelectorAll('.vt video').forEach(o=>{if(o!==v)o.pause()});t.classList.add('on');v.controls=true;v.muted=false;v.play()});
     v.addEventListener('play',()=>document.querySelectorAll('.vt video').forEach(o=>{if(o!==v)o.pause()}));});
   </script>
+  <h3 class="sy" style="font-size:clamp(28px,4vw,38px);text-align:center;text-transform:uppercase;margin-top:20px">Case and performance</h3>
+  <div class="cols">
+    <div class="col">
+      <h4>WRITING</h4>
+      <div class="th"><img src="img/alumni-1.jpg" alt="Alumni magazine profile, first page"><img src="img/naan.jpg" alt="Naan explainer article"><img src="img/cg.jpg" alt="3D artist interview article"></div>
+      <p>A two-page alumni magazine profile under my byline; a playful explainer on 15 kinds of Xinjiang naan; a first-person profile of a 3D character artist.</p>
+    </div>
+    <div class="col">
+      <h4>VIDEO</h4>
+      <div class="th"><img src="img/shoot.jpg" alt="Camcorder on location" style="object-position:center"><img src="img/camera.jpg" alt="Camera filming an interview" style="object-position:center"><img src="img/studio.jpg" alt="Studio interview set" style="object-position:center"></div>
+      <p>Behind the scenes on location with a children's travel programme crew and on studio interview shoots.</p>
+    </div>
+    <div class="col">
+      <h4>PHOTOGRAPHY</h4>
+      <img src="img/autumn.jpg" alt="Autumn lane with goats in Xinjiang" style="object-position:center">
+      <p>Photos from my own social channels, using light, leading lines and scale to pull people into a scene.</p>
+    </div>
+  </div>
   <a class="pill back" href="#home">Back</a>
 </section>
 
