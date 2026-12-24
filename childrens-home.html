@@ -25,10 +25,8 @@ svg.d{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round;stroke-l
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style>
-@keyframes slideR{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-main.dt{animation:slideR .75s cubic-bezier(.2,.75,.25,1) both}
-@media (prefers-reduced-motion:reduce){main.dt{animation:fadeIn .45s ease both!important}}
+.rv{opacity:0;transform:translateX(70px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.75,.25,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -82,5 +80,28 @@ nav a:first-child{color:var(--ink)}
 
 
 <footer>© 2026 Yiliminuer Yilihamu · Marketing portfolio</footer>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  var SEL='.hd,.meta,h3,p,ul,.pill,img,.vt,.phone,.vcard,.box,.kp>div,.sticky,.qa,.ad,.club,.cam,.win,.pcam,.pm,.c,.mk,figure,.vgrid,.ph-soon';
+  var items=[];
+  document.querySelectorAll('main section, body > section, section.wrap, main.dt').forEach(function(sec){
+    var picked=[];
+    sec.querySelectorAll(SEL).forEach(function(el){
+      if(picked.some(function(p){return p.contains(el)}))return;
+      picked.push(el);
+    });
+    items=items.concat(picked);
+  });
+  items=items.filter(function(el,i){return items.indexOf(el)===i});
+  items.forEach(function(el){el.classList.add('rv')});
+  var io=new IntersectionObserver(function(es){
+    var n=0;
+    es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.style.setProperty('--d',(Math.min(n,8)*0.09)+'s');n++;el.classList.add('in');io.unobserve(el);
+      setTimeout(function(){el.style.removeProperty('--d')},1600)});
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  items.forEach(function(el){io.observe(el)});
+})();
+</script>
 </body>
 </html>
