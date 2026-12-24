@@ -56,14 +56,26 @@ nav a:first-child{color:var(--ink)}
   <div class="crumb"><a href="index.html#volunteer">Volunteering &amp; Community</a> / Trinity College Dublin research study</div>
   <div><div class="script" style="font-size:34px">Helping research happen</div><h1>Trinity College Dublin research study</h1></div>
   <div class="meta"><span>Research Study Participant (Volunteer)</span><span>Stack B, IFSC, Dublin</span><span>2026</span></div>
-  <p style="max-width:46em;margin:0">I signed up as a volunteer participant for an academic experiment run by a Trinity College Dublin researcher at Stack B, Trinity's space on Custom House Quay in the IFSC. The session took place in a studio set up with a green screen and lighting.</p>
-  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
-    <img src="img/research1.jpg" alt="Yiliminuer seated at a desk in the research studio" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px">
-    <img src="img/research2.jpg" alt="Research session in a studio with a green screen" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px">
+  <p style="max-width:46em;margin:0">I signed up as a volunteer participant for an academic experiment run by a Trinity College Dublin researcher at Stack B, Trinity's space on Custom House Quay in the IFSC. The session took place in a green-screen studio, where I wore a VR headset and interacted with a virtual scene while the researcher observed.</p>
+  <style>
+  .rg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .rg img,.rg .vt{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;overflow:hidden}
+  .vt{position:relative;background:#000}.vt video{width:100%;height:100%;object-fit:cover;display:block}
+  .vt button{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+  .vt button svg{width:54px;height:54px;padding:12px 10px 12px 14px;border-radius:50%;background:rgba(0,0,0,.45);fill:#fff}
+  .vt.on button{display:none}
+  @media(max-width:700px){.rg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+  <div class="rg">
+    <div class="vt"><video src="img/research_video.mp4" poster="img/research_video.jpg" preload="none" playsinline aria-label="Video of Yiliminuer wearing a VR headset during the experiment"></video><button type="button" aria-label="Play video with sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+    <img src="img/research_phone.jpg" alt="Phone screen showing the virtual scene while Yiliminuer wears a VR headset">
+    <img src="img/research1.jpg" alt="Yiliminuer seated at a desk in the research studio">
+    <img src="img/research2.jpg" alt="Researcher briefing Yiliminuer before the VR session in the green-screen studio">
   </div>
+  <script>document.querySelectorAll('.vt').forEach(function(t){var v=t.querySelector('video');t.querySelector('button').addEventListener('click',function(){t.classList.add('on');v.controls=true;v.play();});});</script>
   <div class="cols">
-    <div class="box"><h2>What I did</h2><ul><li>Registered for the study and took part in an in-person session</li><li>Followed the researcher's instructions during the experiment in the studio</li></ul></div>
-    <div class="box"><h2>What it shows</h2><ul><li>Curiosity about research and new methods</li><li>Getting involved in the Trinity community</li></ul></div>
+    <div class="box"><h2>What I did</h2><ul><li>Registered for the study and took part in an in-person session</li><li>Wore a VR headset and completed tasks in a virtual environment while the researcher observed</li></ul></div>
+    <div class="box"><h2>What it shows</h2><ul><li>Curiosity about new technology such as VR and immersive experiences</li><li>Getting involved in the Trinity community</li></ul></div>
   </div>
   <div class="nextp"><a class="pill" href="parkrun.html">← Previous: parkrun</a><a class="pill" href="canton-fair.html">Next: Canton Fair →</a></div>
 </main>
