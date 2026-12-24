@@ -25,8 +25,12 @@ svg.d{fill:none;stroke:var(--red);stroke-width:2.5;stroke-linecap:round;stroke-l
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <style>
-.rv{opacity:0;transform:translateX(70px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.75,.25,1);transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
+.seq{overflow-x:clip}
+.seq .w{opacity:0;transition:opacity .35s ease;transition-delay:var(--d,0s)}
+.seq .hw{display:inline-block;opacity:0;transform:translateY(.45em);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.75,.25,1);transition-delay:var(--d,0s)}
+.seq .bl{opacity:0;transform:translateX(60px);transition:opacity .6s ease,transform .75s cubic-bezier(.2,.75,.25,1);transition-delay:var(--d,0s)}
+.seq.go .w,.seq.go .hw{opacity:1;transform:none}
+.seq.go .bl{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -83,24 +87,41 @@ nav a:first-child{color:var(--ink)}
 <script>
 (function(){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-  var SEL='.hd,.meta,h3,p,ul,.pill,img,.vt,.phone,.vcard,.box,.kp>div,.sticky,.qa,.ad,.club,.cam,.win,.pcam,.pm,.c,.mk,figure,.vgrid,.ph-soon';
-  var items=[];
-  document.querySelectorAll('main section, body > section, section.wrap, main.dt').forEach(function(sec){
-    var picked=[];
-    sec.querySelectorAll(SEL).forEach(function(el){
-      if(picked.some(function(p){return p.contains(el)}))return;
-      picked.push(el);
+  var HEAD='h1,h2,h3,.script';
+  var TEXT='p,li,.meta,figcaption';
+  var BLOCK='img,.vt,.phone,.vcard,.box,.kp>div,.sticky,.qa,.ad,.cam,.win,.pcam,.ph-soon,.pill,figure,.soon,svg.d';
+  function wrap(el,cls){
+    var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),nodes=[],n,out=[];
+    while(n=walker.nextNode())if(n.nodeValue.trim())nodes.push(n);
+    nodes.forEach(function(t){
+      var f=document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach(function(part){
+        if(!part)return;
+        if(/^\s+$/.test(part)){f.appendChild(document.createTextNode(part));return}
+        var s=document.createElement('span');s.className=cls;s.textContent=part;f.appendChild(s);out.push(s);
+      });
+      t.parentNode.replaceChild(f,t);
     });
-    items=items.concat(picked);
+    return out;
+  }
+  function inside(el,list){return list.some(function(p){return p!==el&&p.contains(el)})}
+  var secs=[].slice.call(document.querySelectorAll('section.wrap, main.dt'));
+  secs.forEach(function(sec){
+    sec.classList.add('seq');
+    var all=[].slice.call(sec.querySelectorAll(HEAD+','+TEXT+','+BLOCK));
+    var blocks=all.filter(function(e){return e.matches(BLOCK)&&!inside(e,all.filter(function(x){return x.matches(BLOCK)}))});
+    var t=0,tb=0,steps=[];
+    all.forEach(function(el){
+      if(inside(el,blocks))return;
+      if(el.matches(BLOCK)){if(blocks.indexOf(el)<0)return;el.classList.add('bl');el.style.setProperty('--d',(Math.max(tb,.15)).toFixed(2)+'s');tb+=0.12;return}
+      if(inside(el,all.filter(function(x){return x.matches(HEAD+','+TEXT)})))return;
+      if(el.matches(HEAD)){wrap(el,'hw').forEach(function(s){s.style.setProperty('--d',t.toFixed(2)+'s');t+=0.08});t+=0.05}
+      else{var ws=wrap(el,'w'),step=Math.min(0.03,1.1/Math.max(ws.length,1));ws.forEach(function(s){s.style.setProperty('--d',t.toFixed(3)+'s');t+=step});t+=0.04}
+      tb=Math.max(tb,t*0.35);
+    });
   });
-  items=items.filter(function(el,i){return items.indexOf(el)===i});
-  items.forEach(function(el){el.classList.add('rv')});
-  var io=new IntersectionObserver(function(es){
-    var n=0;
-    es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.style.setProperty('--d',(Math.min(n,8)*0.09)+'s');n++;el.classList.add('in');io.unobserve(el);
-      setTimeout(function(){el.style.removeProperty('--d')},1600)});
-  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
-  items.forEach(function(el){io.observe(el)});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}})},{threshold:.08,rootMargin:'0px 0px -8% 0px'});
+  secs.forEach(function(s){io.observe(s)});
 })();
 </script>
 </body>
