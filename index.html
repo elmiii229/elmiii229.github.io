@@ -190,22 +190,32 @@ nav a:first-child{color:var(--ink)}
   <style>
   .dub{display:flex;flex-wrap:wrap;gap:36px 56px;align-items:center;margin-top:30px}
   .dub .tx{flex:1 1 300px;display:flex;flex-direction:column;gap:14px}
-  .dub .g{flex:2 1 520px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:10px}
-  .dub .g img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#fff;padding:8px 8px 28px;box-shadow:0 8px 22px rgba(21,23,43,.14)}
-  .dub .g img:nth-child(1){transform:rotate(-4deg)}.dub .g img:nth-child(3){transform:rotate(3deg)}
+  .vgrid{flex:2 1 520px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#1B1B1D;padding:10px 0 0;border-radius:6px;overflow:hidden}
+  .vt{position:relative;aspect-ratio:3/4;background:#000}
+  .vt video{width:100%;height:100%;object-fit:cover;display:block}
+  .vt button{position:absolute;inset:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
+  .vt button svg{width:54px;height:54px;padding:12px 10px 12px 14px;border-radius:50%;background:rgba(0,0,0,.45);fill:#fff;transition:transform .2s}
+  .vt button:hover svg{transform:scale(1.1)}
+  .vt.on button{display:none}
   </style>
   <div class="dub">
     <div class="tx">
       <div class="script" style="font-size:44px">Now in Dublin</div>
       <h3 class="sy" style="font-size:28px;text-transform:uppercase">Short videos</h3>
-      <p style="font-size:15.5px">I still make short videos about life here: the coast, the Liffey, trips home. I shoot, edit and add the captions and music myself. My latest three reached 6,073 views in total.</p>
+      <p style="font-size:15.5px">I still make short videos about life here: the coast, the Liffey, trips home. I shoot, edit and add the captions and music myself. My latest four reached 7,171 views in total. Tap a video to play it with sound.</p>
     </div>
-    <div class="g">
-      <img src="img/dub1.jpg" alt="Two friends walking by the sea with the caption Okay oh yea; 1,073 views">
-      <img src="img/dub2.jpg" alt="Looking over the River Liffey with a gull overhead; 2,215 views">
-      <img src="img/dub3.jpg" alt="Sunset through an aeroplane window; 2,785 views">
+    <div class="vgrid">
+      <div class="vt"><video src="img/short1.mp4" poster="img/vid1.jpg" preload="none" playsinline aria-label="Short video: VHS tape labelled The End, 1,021 views"></video><button type="button" aria-label="Play video with sound: VHS tape labelled The End"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+      <div class="vt"><video src="img/short2.mp4" poster="img/vid2.jpg" preload="none" playsinline aria-label="Short video: Two friends walking by the sea, captioned Okay oh yea, 1,106 views"></video><button type="button" aria-label="Play video with sound: Two friends walking by the sea, captioned Okay oh yea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+      <div class="vt"><video src="img/short3.mp4" poster="img/vid3.jpg" preload="none" playsinline aria-label="Short video: Looking over the River Liffey in Dublin, 2,238 views"></video><button type="button" aria-label="Play video with sound: Looking over the River Liffey in Dublin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+      <div class="vt"><video src="img/short4.mp4" poster="img/vid4.jpg" preload="none" playsinline aria-label="Short video: Sunset through an aeroplane window, 2,806 views"></video><button type="button" aria-label="Play video with sound: Sunset through an aeroplane window"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
     </div>
   </div>
+  <script>
+  document.querySelectorAll('.vt').forEach(t=>{const v=t.querySelector('video');
+    t.querySelector('button').addEventListener('click',()=>{document.querySelectorAll('.vt video').forEach(o=>{if(o!==v)o.pause()});t.classList.add('on');v.controls=true;v.muted=false;v.play()});
+    v.addEventListener('play',()=>document.querySelectorAll('.vt video').forEach(o=>{if(o!==v)o.pause()}));});
+  </script>
   <a class="pill back" href="#home">Back</a>
 </section>
 
